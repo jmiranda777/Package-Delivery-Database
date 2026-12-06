@@ -27,8 +27,9 @@ def create_tables():
         service_id INTEGER PRIMARY KEY,
         service_name VARCHAR(50) NOT NULL,
         estimated_days INTEGER,
-        base_rate DECIMAL(10,2) NOT NULL
+        base_rate DECIMAL(10,2) NOT NULL,
 
+        CHECK (base_rate >= 0)
     )
     """)
 
@@ -82,7 +83,13 @@ def create_tables():
             REFERENCES CUSTOMER(customer_id),
                 
         FOREIGN KEY (service_id)
-            REFERENCES SHIPPING_SERVICE(service_id)
+            REFERENCES SHIPPING_SERVICE(service_id),
+
+        CHECK (weight > 0),
+                   
+         CHECK (shipping_cost >= 0),
+                   
+        CHECK (promised_delivery >= ship_date)
     )
     """)
 
@@ -103,7 +110,18 @@ def create_tables():
             REFERENCES VEHICLE(vehicle_id),
                    
         FOREIGN KEY (facility_id)
-            REFERENCES FACILITY(facility_id)
+            REFERENCES FACILITY(facility_id),
+
+        CHECK (
+            end_time IS NULL
+            OR end_time > start_time
+        ),
+                   
+        CHECK (
+            (vehicle_id IS NOT NULL AND facility_id IS NULL)
+            OR
+            (vehicle_id IS NULL AND facility_id IS NOT NULL)
+        )
     )
     """)
 
