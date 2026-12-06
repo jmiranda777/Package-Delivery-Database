@@ -66,8 +66,8 @@ def insert_data():
         (movement_id, package_id, vehicle_id, facility_id,
         start_time, end_time)
         VALUES
-        (1, 1, 1, 1, '2026-11-25 10:00:00', NULL),
-        (2, 1, 1, 2, '2026-11-25 14:00:00', NULL)
+        (1, 1, NULL, 1, '2026-11-25 10:00:00', NULL),
+        (2, 1, 1, NULL, '2026-11-25 14:00:00', NULL)
     """)
 
     # INSERT INTO DELIVERY
