@@ -1,0 +1,63 @@
+
+========================================================================
+QUERY 1A: Customers with packages aboard truck 1721 at crash time
+========================================================================
+customer_id: 2 | customer_name: Avery Carter | phone: 4045550202 | email: avery@example.com
+customer_id: 4 | customer_name: Morgan Ellis | phone: 4045550404 | email: morgan@example.com
+
+========================================================================
+QUERY 1B: Recipients with packages aboard truck 1721 at crash time
+========================================================================
+package_id: 2 | tracking_number: PKG10002 | recipient_name: Casey Brown | recipient_address: 2 Hill St, Atlanta, GA | recipient_phone: 4045551111
+package_id: 3 | tracking_number: PKG10003 | recipient_name: Riley Fox | recipient_address: 18 Lake Rd, Macon, GA | recipient_phone: 4785552222
+package_id: 7 | tracking_number: PKG10007 | recipient_name: Jo Lee | recipient_address: 1 Aspen St, Savannah, GA | recipient_phone: 9125556666
+
+========================================================================
+QUERY 1C: Last successful delivery performed by truck 1721 before crash
+========================================================================
+tracking_number: PKG10004 | recipient_name: Dana Park | delivered_at: 2026-11-24 11:15:00 | vehicle_number: 1721 | signed_by: Dana Park
+
+========================================================================
+QUERY 2: Customer(s) who shipped the most packages in the past year
+========================================================================
+customer_id: 2 | customer_name: Avery Carter | packages_shipped: 4
+
+========================================================================
+QUERY 3: Customer(s) with the largest shipping charges in the past year
+========================================================================
+customer_id: 2 | customer_name: Avery Carter | total_shipping_charges: 81.0
+
+========================================================================
+QUERY 4: Street with the greatest number of customers
+========================================================================
+street_name: Main Street | customer_count: 3
+
+========================================================================
+QUERY 5: Packages delivered after their promised delivery timestamp
+========================================================================
+tracking_number: PKG10005 | customer_name: Taylor Reed | promised_delivery: 2026-11-25 18:00:00 | delivered_at: 2026-11-26 09:00:00 | hours_late: 15.0
+
+========================================================================
+QUERY 6A: Simple customer monthly bills (November 2026)
+========================================================================
+customer_id: 2 | customer_name: Avery Carter | billing_address: 123 Main Street, Atlanta, GA | billable_shipments: 4 | amount_owed: 81.0
+customer_id: 4 | customer_name: Morgan Ellis | billing_address: 123 Main Street, Atlanta, GA | billable_shipments: 2 | amount_owed: 32.0
+
+========================================================================
+QUERY 6B: Monthly bills grouped by service type
+========================================================================
+customer_name: Avery Carter | service_name: Express Shipping | shipment_count: 2 | service_charges: 41.0
+customer_name: Avery Carter | service_name: Overnight Shipping | shipment_count: 1 | service_charges: 29.0
+customer_name: Avery Carter | service_name: Standard Shipping | shipment_count: 1 | service_charges: 11.0
+customer_name: Morgan Ellis | service_name: Express Shipping | shipment_count: 1 | service_charges: 20.0
+customer_name: Morgan Ellis | service_name: Standard Shipping | shipment_count: 1 | service_charges: 12.0
+
+========================================================================
+QUERY 6C: Itemized monthly bills
+========================================================================
+customer_name: Avery Carter | tracking_number: PKG10006 | ship_date: 2026-11-17 10:00:00 | recipient_name: Alex Kim | service_name: Standard Shipping | charge: 11.0
+customer_name: Avery Carter | tracking_number: PKG10004 | ship_date: 2026-11-23 09:00:00 | recipient_name: Dana Park | service_name: Overnight Shipping | charge: 29.0
+customer_name: Avery Carter | tracking_number: PKG10002 | ship_date: 2026-11-24 08:00:00 | recipient_name: Casey Brown | service_name: Express Shipping | charge: 24.0
+customer_name: Avery Carter | tracking_number: PKG10009 | ship_date: 2026-11-27 12:00:00 | recipient_name: Pat Rivera | service_name: Express Shipping | charge: 17.0
+customer_name: Morgan Ellis | tracking_number: PKG10003 | ship_date: 2026-11-25 11:00:00 | recipient_name: Riley Fox | service_name: Standard Shipping | charge: 12.0
+customer_name: Morgan Ellis | tracking_number: PKG10007 | ship_date: 2026-11-26 06:00:00 | recipient_name: Jo Lee | service_name: Express Shipping | charge: 20.0
