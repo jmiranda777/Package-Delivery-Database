@@ -112,11 +112,11 @@ Together, these constraints help maintain accurate, consistent, and reliable inf
 | main.py | Initializes the database by calling the table creation and data insertion functions. |
 | create_indexes.py | Creates indexes to improve database query performance. |
 | Group16_demo_data.py | Generates demonstration data for the required SQL queries. |
-| build_final_database.py | Builds and validates the final database without modifying the original database. |
+| build_final_database.py | Rebuilds and validates the database using the updated table definitions and expanded sample data. |
 | Group16_required_queries.sql | Contains the required SQL queries. |
 | Group16_run_queries.py | Executes the required SQL queries and displays their results. |
 | Group16_query_results.txt | Contains the output of the required SQL queries. |
-| package_delivery.db | Contains the original SQLite database. |
+| package_delivery.db | Contains the final populated SQLite database with constraints, indexes, and sample data. |
 | test_database.py | Checks database tables, record counts, and foreign key integrity. |
 
 ## 7. Installation and Setup
